@@ -1,18 +1,18 @@
-"use client"
+import { Metadata } from "next"
+import { ContactSection } from "@/components/site/projects-contact"
+import { BuildCTA, SiteFooter } from "@/components/site/footer"
 
-import * as React from "react"
-import { ContactForm } from "@/components/sections/contact-form"
-import { FAQSection } from "@/components/sections/faq-section"
-import { Footer } from "@/components/layout/footer"
+export const metadata: Metadata = {
+    title: "Contact | Zybrotech",
+    description: "Talk to Zybrotech about your next web, mobile or custom software project.",
+}
 
 export default function ContactPage() {
     return (
-        <main className="relative min-h-screen pt-20 bg-transparent">
-            <React.Suspense fallback={<div className="min-h-screen animate-pulse bg-zinc-50 dark:bg-zinc-950" />}>
-                <ContactForm />
-            </React.Suspense>
-            <FAQSection />
-            <Footer />
-        </main>
+        <div className="relative min-h-screen bg-white">
+            <ContactSection />
+            <BuildCTA />
+            <SiteFooter />
+        </div>
     )
 }

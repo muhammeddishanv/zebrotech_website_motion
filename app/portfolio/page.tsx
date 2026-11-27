@@ -1,16 +1,18 @@
-"use client"
+import { Metadata } from "next"
+import { ProjectsPage } from "@/components/site/projects-contact"
+import { BuildCTA, SiteFooter } from "@/components/site/footer"
 
-import * as React from "react"
-import { PortfolioSection } from "@/components/sections/portfolio-section"
-import { Footer } from "@/components/layout/footer"
-import { FooterCTA } from "@/components/sections/footer-cta"
+export const metadata: Metadata = {
+    title: "Projects | Zybrotech",
+    description: "Restaurant, healthcare, education, retail and sports software built by Zybrotech.",
+}
 
 export default function PortfolioPage() {
     return (
-        <main className="relative min-h-screen pt-20 bg-transparent">
-            <PortfolioSection />
-            <FooterCTA />
-            <Footer />
-        </main>
+        <div className="relative min-h-screen bg-white">
+            <ProjectsPage />
+            <BuildCTA />
+            <SiteFooter />
+        </div>
     )
 }

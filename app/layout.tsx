@@ -1,16 +1,18 @@
 import './globals.css'
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
-import { Navbar } from '@/components/layout/navbar'
+import { Inter, DM_Sans, Questrial } from 'next/font/google'
+import { SiteNavbar } from '@/components/site/navbar'
 import { ThemeProvider } from '@/components/layout/theme-provider'
 import { SmoothScrollProvider } from '@/components/providers/smooth-scroll'
 import { cn } from '@/lib/utils'
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans' })
+const questrial = Questrial({ subsets: ['latin'], weight: '400', variable: '--font-questrial' })
 
 export const metadata: Metadata = {
-  title: 'Zybrotech',
-  description: 'Building bold brands with thoughtful design',
+  title: 'Zybrotech | Custom Software, Web & Mobile App Development',
+  description: 'Zybrotech designs and engineers custom software, web platforms and mobile apps that help growing businesses automate work and scale with confidence.',
   icons: {
     icon: '/logo.webp',
   },
@@ -23,17 +25,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning className="overflow-x-hidden">
-      <body className={cn(inter.className, "overflow-x-hidden selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black")}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem={false}
-          disableTransitionOnChange={false}
-        >
+      <body className={cn(inter.variable, dmSans.variable, questrial.variable, "font-sans overflow-x-hidden bg-white text-slate-900 selection:bg-brand selection:text-white")}>
+        <ThemeProvider attribute="class" forcedTheme="light" defaultTheme="light" enableSystem={false}>
           <SmoothScrollProvider>
-            <PageBackground />
-            <Navbar />
-            <main>
+            <SiteNavbar />
+            <main id="main-content" tabIndex={-1} className="outline-none">
               {children}
             </main>
           </SmoothScrollProvider>
@@ -41,28 +37,4 @@ export default function RootLayout({
       </body>
     </html>
   )
-}
-
-export function PageBackground() {
-    return (
-        <div className="fixed inset-0 -z-50 pointer-events-none overflow-hidden bg-white dark:bg-zinc-950">
-            {/* ── LIGHT MODE ── */}
-            <div className="absolute inset-0 dark:hidden">
-                <div className="w-full h-full opacity-30"
-                    style={{
-                        background: `radial-gradient(circle at 15% 15%, rgba(186,230,253,0.4) 0%, transparent 60%)`
-                    }}
-                />
-            </div>
-
-            {/* ── DARK MODE ── */}
-            <div className="absolute inset-0 hidden dark:block">
-                <div className="absolute inset-0 opacity-20"
-                    style={{
-                        background: `radial-gradient(circle at 80% 20%, rgba(59,130,246,0.1) 0%, transparent 60%)`
-                    }}
-                />
-            </div>
-        </div>
-    )
 }
