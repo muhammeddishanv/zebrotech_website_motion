@@ -11,7 +11,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans' })
 const questrial = Questrial({ subsets: ['latin'], weight: '400', variable: '--font-questrial' })
 
-const GTM_ID = 'GTM-KPDMLSRN'
+const GTM_ID = 'GTM-KKGCW3MR'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.zybrotech.in'),
