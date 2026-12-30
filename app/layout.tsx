@@ -11,7 +11,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans' })
 const questrial = Questrial({ subsets: ['latin'], weight: '400', variable: '--font-questrial' })
 
-const GTM_ID = 'GTM-TBJLN96B'
+const GTM_ID = 'GTM-KPDMLSRN'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.zybrotech.in'),
@@ -30,17 +30,27 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className="overflow-x-hidden">
       <head>
-        {/* Google tag (Tag Manager) */}
-        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+        {/* Google Tag Manager */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`,
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','${GTM_ID}');`,
           }}
         />
       </head>
       <body className={cn(inter.variable, dmSans.variable, questrial.variable, "font-sans overflow-x-hidden bg-white text-slate-900 selection:bg-brand selection:text-white")}>
+        {/* Google Tag Manager (noscript) */}
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
         <JsonLd />
         <ThemeProvider attribute="class" forcedTheme="light" defaultTheme="light" enableSystem={false}>
           <SmoothScrollProvider>
