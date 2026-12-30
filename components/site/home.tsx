@@ -3,8 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import Image from "next/image"
-import CountUp from "react-countup"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, animate, motion, useInView, useReducedMotion } from "framer-motion"
 import {
     ArrowRight, Lightbulb, BrainCircuit, Bot, SearchCheck, TrendingUp, PenTool, Layers,
     MonitorSmartphone, Users, ServerCog, ShieldCheck, Gauge, Wrench, LineChart,
@@ -15,6 +14,29 @@ import { projects, stats, testimonials } from "./data"
 import { ArrowLink, CubeIcon, HexLines, Reveal, SectionTitle, WhiteButton, ease } from "./ui"
 
 /* ═══════════════════════════ HERO ═══════════════════════════ */
+
+/** Renders the final number in the HTML, then counts up to it once in view. */
+function Counter({ end }: { end: number }) {
+    const ref = React.useRef<HTMLSpanElement>(null)
+    const inView = useInView(ref, { once: true })
+    const reduceMotion = useReducedMotion()
+
+    React.useEffect(() => {
+        const el = ref.current
+        if (!el || !inView || reduceMotion) return
+        const controls = animate(0, end, {
+            duration: 2.2,
+            ease: "easeOut",
+            onUpdate: (v) => { el.textContent = String(Math.round(v)) },
+        })
+        return () => {
+            controls.stop()
+            el.textContent = String(end)
+        }
+    }, [end, inView, reduceMotion])
+
+    return <span ref={ref}>{end}</span>
+}
 
 const heroProjects = projects.slice(0, 3)
 
@@ -36,12 +58,20 @@ export function HomeHero() {
                     transition={{ duration: 0.9, ease }}
                     className="font-display text-[2.15rem] leading-[1.1] tracking-[-0.02em] text-slate-900 min-[400px]:text-[2.4rem] sm:text-6xl md:text-[4.4rem]"
                 >
-                    <span className="z-text-blue">Engineering Custom</span>
-                    <br />
-                    Software for a Smarter,
-                    <br />
-                    Scalable Business
+                    <span className="z-text-blue">Web, App &amp; Software</span>
+                    {" "}<br />
+                    Development Company
+                    {" "}<br />
+                    in Kozhikode
                 </motion.h1>
+                <motion.p
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.9, delay: 0.1, ease }}
+                    className="mt-5 max-w-2xl font-display text-[1.15rem] leading-snug text-slate-800 md:mt-7 md:text-[1.5rem]"
+                >
+                    Engineering Custom Software for a Smarter, Scalable Business
+                </motion.p>
                 <motion.p
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -149,7 +179,7 @@ export function HomeHero() {
 
                                 {/* emblem */}
                                 <div className="pointer-events-none absolute left-[35%] top-[190px] hidden h-[90px] w-[90px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-lg ring-[6px] ring-slate-50 md:flex">
-                                    <Image src="/logo.webp" alt="" width={46} height={50} className="h-11 w-auto" />
+                                    <Image src="/logo.webp" alt="Zybrotech logo" width={46} height={50} className="h-11 w-auto" />
                                 </div>
                             </motion.div>
                         </AnimatePresence>
@@ -170,7 +200,7 @@ export function IntroStats() {
                 <div className="grid gap-10 md:grid-cols-2">
                     <SectionTitle className="md:text-[3.1rem]">
                         Innovation begins
-                        <br />
+                        {" "}<br />
                         here
                     </SectionTitle>
                     <Reveal delay={0.1}>
@@ -190,12 +220,12 @@ export function IntroStats() {
                     {stats.map((s, k) => (
                         <Reveal key={s.label.join()} delay={k * 0.08} className={cn("rounded-xl border border-slate-200 bg-[#f5f8ff] p-4 md:rounded-none md:border-0 md:bg-transparent md:p-0", k === stats.length - 1 && "col-span-2 sm:col-span-1")}>
                             <p className="font-display text-[2rem] leading-none text-brand md:text-[2.4rem]">
-                                <CountUp end={s.value} duration={2.2} enableScrollSpy scrollSpyOnce />
+                                <Counter end={s.value} />
                                 {s.suffix}
                             </p>
                             <p className="mt-3 text-[14px] leading-snug text-slate-900 md:mt-4 md:text-[17px]">
                                 {s.label[0]}
-                                <br />
+                                {" "}<br />
                                 {s.label[1]}
                             </p>
                         </Reveal>
@@ -238,7 +268,7 @@ export function Solutions() {
                                 <div className="z-blue-tile flex h-[106px] items-center justify-between rounded-[4px] px-5">
                                     <p className="font-display text-[17px] leading-snug text-white">
                                         {s.title[0]}
-                                        <br />
+                                        {" "}<br />
                                         {s.title[1]}
                                     </p>
                                     <CubeIcon className="h-9 w-9" />
@@ -274,7 +304,7 @@ export function FeaturedProduct() {
                             <div>
                                 <h3 className="font-display text-3xl leading-tight text-white md:text-[2.4rem]">
                                     Restaurant Management
-                                    <br />
+                                    {" "}<br />
                                     Suite
                                 </h3>
                                 <p className="mt-5 flex items-center gap-2 text-[14px] text-white">
@@ -343,7 +373,7 @@ export function EngineeringScale() {
             <div className="relative z-container">
                 <SectionTitle center className="md:text-[2.8rem]">
                     Engineering Smart Software
-                    <br />
+                    {" "}<br />
                     At Every Scale
                 </SectionTitle>
 
@@ -536,7 +566,7 @@ function Collage() {
                 <p>)</p>
             </div>
             <div className="absolute bottom-0 left-0 h-[38%] w-[46%] overflow-hidden">
-                <Image src="/portfolio_mockup_4.png" alt="" fill sizes="240px" className="object-cover object-top" />
+                <Image src="/portfolio_mockup_4.png" alt="Avant Fashion Store e-commerce website" fill sizes="240px" className="object-cover object-top" />
             </div>
             <div className="absolute bottom-[22%] left-[25%] w-[44%] overflow-hidden rounded-xl bg-white shadow-2xl">
                 <div className="relative h-24 bg-[linear-gradient(135deg,#9ec5ff,#5b7fe0,#c4d8ff)]">

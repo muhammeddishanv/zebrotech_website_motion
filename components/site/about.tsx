@@ -17,7 +17,7 @@ export function AboutHero() {
                     transition={{ duration: 0.9, ease }}
                     className="font-display text-[2.6rem] leading-[1.1] tracking-[-0.02em] text-slate-900 md:text-[4.2rem]"
                 >
-                    What Zybrotech is all about
+                    About Zybrotech, a Software Company in Kozhikode
                 </motion.h1>
                 <motion.p
                     initial={{ opacity: 0, y: 20 }}
@@ -65,7 +65,7 @@ export function Principles() {
                                 <div className="pointer-events-none absolute -bottom-16 -right-10 h-48 w-48 rounded-full bg-[#3f6fd8]/20 blur-3xl" />
                                 <h3 className="font-display text-[1.8rem] leading-[1.08] md:text-[2.1rem] tracking-[-0.02em] text-white">
                                     {p.title[0]}
-                                    <br />
+                                    {" "}<br />
                                     {p.title[1]}
                                 </h3>
                                 <p className="mt-5 max-w-[240px] text-[13.5px] leading-relaxed text-white/80">{p.text}</p>
@@ -80,7 +80,7 @@ export function Principles() {
                             <div className="z-navy-card h-full rounded-lg p-6 md:min-h-[240px] md:p-8">
                                 <h3 className="font-display text-[1.9rem] leading-[1.08] md:text-[2.4rem] tracking-[-0.02em] text-white">
                                     {p.title[0]}
-                                    <br />
+                                    {" "}<br />
                                     {p.title[1]}
                                 </h3>
                                 <p className="mt-5 max-w-[260px] text-[15px] leading-relaxed text-white/80">{p.text}</p>
@@ -101,7 +101,7 @@ export function Mission() {
                     <span className="inline-block rounded-[3px] bg-brand/10 px-2.5 py-1 text-[11px] text-brand">Our Mission</span>
                     <h3 className="mt-5 font-display text-2xl leading-snug text-brand md:text-[1.9rem]">
                         Empowering Businesses Through
-                        <br />
+                        {" "}<br />
                         Purposeful Technology
                     </h3>
                     <p className="mt-5 max-w-md text-[14px] leading-[1.8] text-slate-600">
@@ -117,9 +117,9 @@ export function Mission() {
                         </div>
                         <div className="flex items-start rounded-[6px] bg-[#f5f8ff] p-4 font-display text-[18px] leading-tight tracking-wide text-slate-600">
                             PARTNER
-                            <br />
+                            {" "}<br />
                             WITH
-                            <br />
+                            {" "}<br />
                             CLIENTS
                         </div>
                         <div className="relative aspect-[4/3] overflow-hidden rounded-[6px]">
@@ -176,7 +176,7 @@ export function InvestedInGrowth() {
                     </Reveal>
                     <SectionTitle className="text-4xl md:text-[4.3rem] md:leading-[1.05]">
                         We&apos;re invested in
-                        <br />
+                        {" "}<br />
                         helping you grow
                     </SectionTitle>
                 </div>
