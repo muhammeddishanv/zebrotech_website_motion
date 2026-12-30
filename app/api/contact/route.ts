@@ -1,9 +1,32 @@
 import { NextResponse } from 'next/server';
 import * as nodemailer from 'nodemailer';
 
+/** Escape visitor input so it is always shown as plain text in the HTML email. */
+function escapeHtml(value: unknown): string {
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 export async function POST(req: Request) {
     try {
-        const { name, email, phone, interest, budget, message } = await req.json();
+        const body = await req.json();
+        const email = String(body.email ?? '').trim();
+
+        // Exactly one plain address, so it cannot add recipients or mailto parameters.
+        if (!/^[^\s@,;<>"?&]+@[^\s@,;<>"?&]+$/.test(email)) {
+            return NextResponse.json({ message: "Invalid email address" }, { status: 400 });
+        }
+
+        const subjectText = (value: unknown) => String(value ?? '').replace(/\s+/g, ' ').trim();
+        const name = escapeHtml(body.name);
+        const phone = escapeHtml(body.phone);
+        const interest = escapeHtml(body.interest);
+        const message = escapeHtml(body.message).replace(/\r?\n/g, '<br/>');
+        const emailHtml = escapeHtml(email);
 
         console.log("Attempting to send email via Zoho...");
         console.log("ZOHO_USER:", process.env.ZOHO_USER);
@@ -26,7 +49,7 @@ export async function POST(req: Request) {
             from: `"Zybrotech Website" <${process.env.ZOHO_USER}>`,
             to: process.env.ZOHO_USER,
             replyTo: email,
-            subject: `New Inquiry: ${interest} — ${name}`,
+            subject: `New Inquiry: ${subjectText(body.interest)} — ${subjectText(body.name)}`,
             html: `
 <!DOCTYPE html>
 <html lang="en">
@@ -71,7 +94,7 @@ export async function POST(req: Request) {
                   <td style="padding:14px 16px;background:#ffffff;border-bottom:1px solid #e4e4e7;">
                     <p style="margin:0;font-size:11px;color:#a1a1aa;text-transform:uppercase;letter-spacing:0.8px;font-weight:600;">Email Address</p>
                     <p style="margin:4px 0 0;font-size:15px;color:#18181b;">
-                      <a href="mailto:${email}" style="color:#2563eb;text-decoration:none;">${email}</a>
+                      <a href="mailto:${emailHtml}" style="color:#2563eb;text-decoration:none;">${emailHtml}</a>
                     </p>
                   </td>
                 </tr>
@@ -93,13 +116,6 @@ export async function POST(req: Request) {
                 </tr>
 
                 <tr>
-                  <td style="padding:14px 16px;background:#f9f9fb;border-bottom:1px solid #e4e4e7;">
-                    <p style="margin:0;font-size:11px;color:#a1a1aa;text-transform:uppercase;letter-spacing:0.8px;font-weight:600;">Project Budget</p>
-                    <p style="margin:4px 0 0;font-size:15px;color:#18181b;font-weight:700;">${budget}</p>
-                  </td>
-                </tr>
-
-                <tr>
                   <td style="padding:14px 16px;background:#ffffff;border-radius:0 0 8px 8px;">
                     <p style="margin:0;font-size:11px;color:#a1a1aa;text-transform:uppercase;letter-spacing:0.8px;font-weight:600;">Message</p>
                     <p style="margin:8px 0 0;font-size:15px;color:#3f3f46;line-height:1.7;background:#f4f4f5;padding:16px;border-radius:8px;">${message}</p>
@@ -112,7 +128,7 @@ export async function POST(req: Request) {
               <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:32px;">
                 <tr>
                   <td align="center">
-                    <a href="mailto:${email}" style="display:inline-block;background:#000000;color:#ffffff;font-size:14px;font-weight:600;padding:14px 32px;border-radius:999px;text-decoration:none;">
+                    <a href="mailto:${emailHtml}" style="display:inline-block;background:#000000;color:#ffffff;font-size:14px;font-weight:600;padding:14px 32px;border-radius:999px;text-decoration:none;">
                       Reply to ${name}
                     </a>
                   </td>
