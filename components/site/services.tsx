@@ -16,9 +16,9 @@ export function ServicesHero() {
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.9, ease }}
-                    className="font-display text-[2.6rem] tracking-[-0.02em] text-slate-900 md:text-[4.2rem]"
+                    className="max-w-4xl font-display text-[2.2rem] leading-[1.1] tracking-[-0.02em] text-slate-900 md:text-[3.8rem]"
                 >
-                    Our Services
+                    Website, Web App &amp; E-commerce Development Services
                 </motion.h1>
                 <motion.p
                     initial={{ opacity: 0, y: 20 }}
@@ -27,7 +27,7 @@ export function ServicesHero() {
                     className="mt-6 text-[15px] leading-relaxed text-slate-700 md:mt-14"
                 >
                     Build Your Digital Future: Reliable,
-                    <br />
+                    {" "}<br />
                     Scalable and Beautifully Crafted
                 </motion.p>
             </div>
@@ -89,7 +89,7 @@ export function ServicesList() {
                                             >
                                                 <p className="font-display text-[1.9rem] leading-tight text-white/90">
                                                     {panel.title[0]}
-                                                    <br />
+                                                    {" "}<br />
                                                     {panel.title[1]}
                                                 </p>
                                                 <p className="mt-6 text-[13px] leading-relaxed text-white/55">{panel.sub}</p>

@@ -1,11 +1,8 @@
-import { Metadata } from "next"
+import { seo } from "@/lib/seo"
 import { AboutHero, Principles, Mission, InvestedInGrowth, TeamGrid } from "@/components/site/about"
 import { BuildCTA, SiteFooter } from "@/components/site/footer"
 
-export const metadata: Metadata = {
-    title: "About Us | Zybrotech",
-    description: "Learn more about Zybrotech, our principles, our mission and the team building software for growing businesses.",
-}
+export const metadata = seo.about
 
 export default function AboutPage() {
     return (

@@ -22,11 +22,9 @@ export function ProjectsPage() {
                     transition={{ duration: 0.9, ease }}
                     className="mx-auto max-w-4xl text-center font-display text-[2rem] leading-[1.2] sm:text-[2.3rem] tracking-[-0.01em] text-slate-700 md:text-[3.3rem]"
                 >
-                    Building Industry-Focused
-                    <br />
-                    Software That Moves
-                    <br />
-                    Businesses Forward
+                    Websites, Apps and Software
+                    {" "}<br />
+                    We Have Built
                 </motion.h1>
 
                 <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 md:mt-20 md:grid-cols-3 md:gap-y-14">
@@ -80,6 +78,10 @@ function ContactFormInner() {
             })
             if (!res.ok) throw new Error("Request failed")
             setState("sent")
+            // Google Tag Manager: use a Custom Event trigger named "contact_form_submit"
+            const w = window as Window & { dataLayer?: unknown[] }
+            w.dataLayer = w.dataLayer || []
+            w.dataLayer.push({ event: "contact_form_submit", interest: form.interest })
             setForm({ name: "", phone: "", email: "", interest: interests[0], message: "" })
         } catch {
             setState("error")
@@ -134,9 +136,9 @@ export function ContactSection() {
                     className="lg:pr-6"
                 >
                     <h1 className="font-display text-[2.4rem] leading-[1.15] text-slate-900 md:text-[2.9rem]">
-                        Get in touch with
-                        <br />
-                        the Zybrotech team
+                        Contact Zybrotech
+                        {" "}<br />
+                        in Kozhikode
                     </h1>
                     <p className="mt-8 text-[13px] text-slate-900 md:mt-12">{contactInfo.company}</p>
                     <p className="mt-1 max-w-md text-[14px] leading-relaxed text-slate-600">{contactInfo.address}</p>

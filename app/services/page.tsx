@@ -1,11 +1,8 @@
-import { Metadata } from "next"
+import { seo } from "@/lib/seo"
 import { ServicesHero, ServicesList, WorkProcess } from "@/components/site/services"
 import { BuildCTA, SiteFooter } from "@/components/site/footer"
 
-export const metadata: Metadata = {
-    title: "Services | Zybrotech",
-    description: "Custom software, web and mobile app development, UI/UX design, e-commerce and cloud support from Zybrotech.",
-}
+export const metadata = seo.services
 
 export default function ServicesPage() {
     return (

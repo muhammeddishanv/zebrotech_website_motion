@@ -1,11 +1,8 @@
-import { Metadata } from "next"
+import { seo } from "@/lib/seo"
 import { ContactSection } from "@/components/site/projects-contact"
 import { BuildCTA, SiteFooter } from "@/components/site/footer"
 
-export const metadata: Metadata = {
-    title: "Contact | Zybrotech",
-    description: "Talk to Zybrotech about your next web, mobile or custom software project.",
-}
+export const metadata = seo.contact
 
 export default function ContactPage() {
     return (

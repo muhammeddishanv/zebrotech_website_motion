@@ -30,7 +30,7 @@ export function BuildCTA() {
             <HexLines />
             <div className="relative z-container flex flex-col items-center py-20 text-center md:py-36">
                 <h2 className="font-display text-[3rem] leading-[0.98] min-[400px]:text-[3.4rem] tracking-[-0.03em] sm:text-7xl md:text-[7.5rem]">
-                    <span className="z-text-cta block">Let&apos;s Build</span>
+                    <span className="z-text-cta block">Let&apos;s Build</span>{" "}
                     <span className="block text-white">With Us</span>
                 </h2>
                 <p className="mt-6 max-w-md text-[15px] md:mt-8 leading-relaxed text-white/85">
